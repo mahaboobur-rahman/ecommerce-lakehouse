@@ -4,7 +4,7 @@ from pathlib import Path
 
 BUCKET = 'rahman-ecommerce-lakehouse'
 LOCAL_DIR = Path('data/raw')
-PREFIX = 'bronze/olist'
+PREFIX = 'raw/olist'
 
 s3 = boto3.client('s3')
 
