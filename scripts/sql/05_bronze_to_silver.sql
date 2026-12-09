@@ -70,7 +70,8 @@ SELECT
 FROM olist_bronze.order_payments
 
 
-    --==========order_reviews=========== 
+--==========order_reviews=========== 
+ -- Key: (review_id, order_id). Neither is unique alone.
 CREATE TABLE olist_silver.order_reviews
 WITH (
     format = 'PARQUET',
@@ -88,7 +89,89 @@ SELECT
 FROM olist_bronze.order_reviews;
 
 
-    --==========order_reviews=========== 
+
+--==========products_category_translation=========== 
+--========2 categories missing from the source translation table, added in silver and flagged with is_added.========
+CREATE TABLE olist_silver.product_category_name_translation
+WITH (
+    format = 'PARQUET',
+    write_compression = 'SNAPPY',
+    external_location = 's3://rahman-ecommerce-lakehouse/silver/olist/product_category_name_translation/'
+) AS
+SELECT
+    product_category_name,
+    product_category_name_english,
+    false AS is_added
+FROM olist_bronze.product_category_name_translation
+
+UNION ALL
+
+SELECT * FROM (
+    VALUES
+        ('pc_gamer', 'pc_gamer', true),
+        ('portateis_cozinha_e_preparadores_de_alimentos', 'portable_kitchen_and_food_preparers', true)
+) AS t (product_category_name, product_category_name_english, is_added);
+
+
+--=============products============== 
+CREATE TABLE olist_silver.products
+WITH (
+    format = 'PARQUET',
+    write_compression = 'SNAPPY',
+    external_location = 's3://rahman-ecommerce-lakehouse/silver/olist/products/'
+) AS
+SELECT
+    product_id,
+    NULLIF(trim(product_category_name), '')          AS product_category_name,
+    TRY_CAST(product_name_lenght AS integer)         AS product_name_length,
+    TRY_CAST(product_description_lenght AS integer)  AS product_description_length,
+    TRY_CAST(product_photos_qty AS integer)          AS product_photos_qty,
+    TRY_CAST(product_weight_g AS double)             AS product_weight_g,
+    TRY_CAST(product_length_cm AS double)            AS product_length_cm,
+    TRY_CAST(product_height_cm AS double)            AS product_height_cm,
+    TRY_CAST(product_width_cm AS double)             AS product_width_cm
+FROM olist_bronze.products;
+
+
+--=============sellers============== 
+CREATE TABLE olist_silver.sellers
+WITH (
+    format = 'PARQUET',
+    write_compression = 'SNAPPY',
+    external_location = 's3://rahman-ecommerce-lakehouse/silver/olist/sellers/'
+) AS
+SELECT
+    seller_id,
+    seller_zip_code_prefix,
+    seller_city AS seller_city_raw,
+    CASE
+        WHEN regexp_like(trim(seller_city), '^[0-9]+$')
+             OR seller_city LIKE '%@%'                       THEN NULL
+        WHEN trim(seller_city) = 'sbc/sp'                    THEN 'sao bernardo do campo'
+        WHEN trim(seller_city) = 'sp / sp'                   THEN 'sao paulo'
+        WHEN trim(seller_city) = 'são paulo'                 THEN 'sao paulo'
+        WHEN trim(seller_city) = 'arraial d''ajuda (porto seguro)' THEN 'arraial d''ajuda'
+        ELSE trim(regexp_replace(replace(seller_city, '´', ''''), '\s*[/,].*$', ''))
+    END AS seller_city,
+    seller_state
+FROM olist_bronze.sellers;
+
+
+--=============geoloation============== 
+CREATE TABLE olist_silver.geolocation
+WITH (
+    format = 'PARQUET',
+    write_compression = 'SNAPPY',
+    external_location = 's3://rahman-ecommerce-lakehouse/silver/olist/geolocation/'
+) AS
+SELECT DISTINCT
+    geolocation_zip_code_prefix,
+    TRY_CAST(geolocation_lat AS double) AS geolocation_lat,
+    TRY_CAST(geolocation_lng AS double) AS geolocation_lng,
+    geolocation_city,
+    geolocation_state
+FROM olist_bronze.geolocation;
+
 
 
     

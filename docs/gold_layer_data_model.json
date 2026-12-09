@@ -1,0 +1,1516 @@
+{
+  "id": "scratch-id",
+  "name": "My Canvas",
+  "description": "",
+  "nodes": [
+    {
+      "id": "43c71896-b2c3-423b-b7cd-57e3cb5dfcdc",
+      "type": "table",
+      "label": "dim_date",
+      "description": "Dimension",
+      "position": {
+        "x": 422.02685455540455,
+        "y": -385.6720860093225
+      },
+      "zIndex": 50,
+      "customColors": {
+        "backgroundColor": "#faf5ff",
+        "borderColor": "#a855f7"
+      },
+      "metadata": {
+        "sourceId": "node-dim-date",
+        "width": 260,
+        "height": 290.8,
+        "family": "gold"
+      },
+      "columns": [
+        {
+          "id": "3a0e82d0-f938-4e22-946b-cc092d3852d5",
+          "name": "date_key",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": true,
+            "isForeignKey": false,
+            "columnIndex": 0
+          }
+        },
+        {
+          "id": "4c86eccb-6b16-42ca-a765-980692b954ae",
+          "name": "full_date",
+          "type": "date",
+          "definition": "",
+          "customAttributes": {
+            "type": "date",
+            "datatype": "date",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 1
+          }
+        },
+        {
+          "id": "c64cece3-9f20-438e-925b-e79d924e8f0b",
+          "name": "year",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 2
+          }
+        },
+        {
+          "id": "59feadf6-ebd3-4f30-94f1-b2b674dd101d",
+          "name": "quarter",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 3
+          }
+        },
+        {
+          "id": "4d41f18a-456d-4894-acb9-e3a2da9150e7",
+          "name": "month",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 4
+          }
+        },
+        {
+          "id": "6d31d599-3729-413e-9ff2-6c10c2935237",
+          "name": "month_name",
+          "type": "varchar(20)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(20)",
+            "datatype": "varchar(20)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 5
+          }
+        },
+        {
+          "id": "8e31f712-c1d3-44e5-b224-4274f129cfaa",
+          "name": "week_of_year",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 6
+          }
+        },
+        {
+          "id": "b15ccac7-36b1-441d-9fdb-6360ae6929ea",
+          "name": "day_of_week",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 7
+          }
+        },
+        {
+          "id": "6b54e537-cf81-4509-8322-b6df6cb7a743",
+          "name": "day_name",
+          "type": "varchar(20)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(20)",
+            "datatype": "varchar(20)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 8
+          }
+        },
+        {
+          "id": "afc72ae8-4c43-464c-8c9a-cb028dbe5d3e",
+          "name": "is_weekend",
+          "type": "boolean",
+          "definition": "",
+          "customAttributes": {
+            "type": "boolean",
+            "datatype": "boolean",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 9
+          }
+        }
+      ],
+      "createdAt": "2026-12-09T03:39:58.463Z",
+      "updatedAt": "2026-12-09T04:25:05.144Z"
+    },
+    {
+      "id": "c9c57333-1e95-4c1c-aa16-d56ac16cad68",
+      "type": "table",
+      "label": "dim_customer",
+      "description": "Dimension",
+      "position": {
+        "x": -626.6932910412464,
+        "y": -391.78405392672914
+      },
+      "zIndex": 50,
+      "customColors": {
+        "backgroundColor": "#faf5ff",
+        "borderColor": "#a855f7"
+      },
+      "metadata": {
+        "sourceId": "node-dim-customer",
+        "width": 266,
+        "height": 236,
+        "family": "gold"
+      },
+      "columns": [
+        {
+          "id": "d8b884f6-270c-4535-b25a-06592bf1c850",
+          "name": "customer_id",
+          "type": "varchar(32)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(32)",
+            "datatype": "varchar(32)",
+            "isPrimaryKey": true,
+            "isForeignKey": false,
+            "columnIndex": 0
+          }
+        },
+        {
+          "id": "717eb9d9-98cc-4e66-9537-5a1a0ce98831",
+          "name": "customer_unique_id",
+          "type": "varchar(32)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(32)",
+            "datatype": "varchar(32)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 1
+          }
+        },
+        {
+          "id": "defadfa7-e370-45d2-842a-8d039b7d1084",
+          "name": "zip_code_prefix",
+          "type": "varchar(5)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(5)",
+            "datatype": "varchar(5)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 2
+          }
+        },
+        {
+          "id": "4e70b3c8-aeef-48a8-bc18-0b81ea5e0bd5",
+          "name": "city",
+          "type": "varchar(100)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(100)",
+            "datatype": "varchar(100)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 3
+          }
+        },
+        {
+          "id": "78a63e46-703f-496c-95b7-27a849a704aa",
+          "name": "state",
+          "type": "char(2)",
+          "definition": "",
+          "customAttributes": {
+            "type": "char(2)",
+            "datatype": "char(2)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 4
+          }
+        },
+        {
+          "id": "0eb3a58f-968e-4110-9195-406c5acfcd60",
+          "name": "lat",
+          "type": "double precision",
+          "definition": "",
+          "customAttributes": {
+            "type": "double precision",
+            "datatype": "double precision",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 5
+          }
+        },
+        {
+          "id": "d87ac2e0-3cc9-45ee-b8c6-0902082d6f58",
+          "name": "lng",
+          "type": "double precision",
+          "definition": "",
+          "customAttributes": {
+            "type": "double precision",
+            "datatype": "double precision",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 6
+          }
+        }
+      ],
+      "createdAt": "2026-12-09T03:39:58.464Z",
+      "updatedAt": "2026-12-09T04:25:05.144Z"
+    },
+    {
+      "id": "52fd0043-c7e2-47cb-9756-66e631dad4b7",
+      "type": "table",
+      "label": "dim_seller",
+      "description": "star schema",
+      "position": {
+        "x": 384.8957372624374,
+        "y": -1002.1347146911443
+      },
+      "zIndex": 50,
+      "customColors": {
+        "backgroundColor": "#faf5ff",
+        "borderColor": "#a855f7"
+      },
+      "metadata": {
+        "sourceId": "node-dim-seller",
+        "width": 260,
+        "height": 211,
+        "family": "gold",
+        "kind": "TABLE"
+      },
+      "columns": [
+        {
+          "id": "0b14f56f-af93-4ec2-913f-6ba1b8d6cf1e",
+          "name": "seller_id",
+          "type": "varchar(32)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(32)",
+            "datatype": "varchar(32)",
+            "isPrimaryKey": true,
+            "isForeignKey": false,
+            "columnIndex": 0
+          }
+        },
+        {
+          "id": "a0d33ffd-5089-40ae-87cc-ba2e5014d257",
+          "name": "zip_code_prefix",
+          "type": "varchar(5)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(5)",
+            "datatype": "varchar(5)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 1
+          }
+        },
+        {
+          "id": "627e330e-7b25-48c5-a05e-a7e40df3c0c3",
+          "name": "city",
+          "type": "varchar(100)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(100)",
+            "datatype": "varchar(100)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 2
+          }
+        },
+        {
+          "id": "4171a42f-3129-4db7-84e5-2771a23c2602",
+          "name": "state",
+          "type": "char(2)",
+          "definition": "",
+          "customAttributes": {
+            "type": "char(2)",
+            "datatype": "char(2)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 3
+          }
+        },
+        {
+          "id": "ea174efa-305f-4967-8f4b-6fe32192eb18",
+          "name": "lat",
+          "type": "double precision",
+          "definition": "",
+          "customAttributes": {
+            "type": "double precision",
+            "datatype": "double precision",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 4
+          }
+        },
+        {
+          "id": "f460f7c5-ca49-4474-a622-166054fa059d",
+          "name": "lng",
+          "type": "double precision",
+          "definition": "",
+          "customAttributes": {
+            "type": "double precision",
+            "datatype": "double precision",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 5
+          }
+        }
+      ],
+      "createdAt": "2026-12-09T03:39:58.515Z",
+      "updatedAt": "2026-12-09T04:25:05.144Z"
+    },
+    {
+      "id": "dadb9ac1-da69-4bfb-9f0a-5a21f08d784c",
+      "type": "table",
+      "label": "dim_product",
+      "description": "Dimension",
+      "position": {
+        "x": -640.6932910412464,
+        "y": -982.1347146911443
+      },
+      "zIndex": 50,
+      "customColors": {
+        "backgroundColor": "#faf5ff",
+        "borderColor": "#a855f7"
+      },
+      "metadata": {
+        "sourceId": "node-dim-product",
+        "width": 280,
+        "height": 290.8,
+        "family": "gold"
+      },
+      "columns": [
+        {
+          "id": "e5edb10f-9588-42b0-b72e-ea241072ba06",
+          "name": "product_id",
+          "type": "varchar(32)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(32)",
+            "datatype": "varchar(32)",
+            "isPrimaryKey": true,
+            "isForeignKey": false,
+            "columnIndex": 0
+          }
+        },
+        {
+          "id": "791d306a-c016-45a8-b08c-a7f49fb104e9",
+          "name": "category_portuguese",
+          "type": "varchar(100)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(100)",
+            "datatype": "varchar(100)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 1
+          }
+        },
+        {
+          "id": "514652d4-9994-4889-9f24-4fb7fc0978ff",
+          "name": "category_english",
+          "type": "varchar(100)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(100)",
+            "datatype": "varchar(100)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 2
+          }
+        },
+        {
+          "id": "10c75a5d-9110-4c46-b5b8-d90f7cdaf4dd",
+          "name": "name_length",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 3
+          }
+        },
+        {
+          "id": "1ba22a6b-7bca-4f2c-a60f-d1fe452431f1",
+          "name": "description_length",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 4
+          }
+        },
+        {
+          "id": "1c2da7eb-e09f-48a6-a526-a52c5c8bb7a2",
+          "name": "photos_qty",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 5
+          }
+        },
+        {
+          "id": "85391961-770b-442c-a56e-2a91ec178ca6",
+          "name": "weight_g",
+          "type": "double precision",
+          "definition": "",
+          "customAttributes": {
+            "type": "double precision",
+            "datatype": "double precision",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 6
+          }
+        },
+        {
+          "id": "6305b89b-1b6c-45dc-b102-2266e080750f",
+          "name": "length_cm",
+          "type": "double precision",
+          "definition": "",
+          "customAttributes": {
+            "type": "double precision",
+            "datatype": "double precision",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 7
+          }
+        },
+        {
+          "id": "2bbe1640-2d4b-4e87-8c0c-d6de8f725e43",
+          "name": "height_cm",
+          "type": "double precision",
+          "definition": "",
+          "customAttributes": {
+            "type": "double precision",
+            "datatype": "double precision",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 8
+          }
+        },
+        {
+          "id": "b778ceba-8cb4-4d79-b571-218d2626e288",
+          "name": "width_cm",
+          "type": "double precision",
+          "definition": "",
+          "customAttributes": {
+            "type": "double precision",
+            "datatype": "double precision",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 9
+          }
+        }
+      ],
+      "createdAt": "2026-12-09T03:39:58.516Z",
+      "updatedAt": "2026-12-09T04:25:05.144Z"
+    },
+    {
+      "id": "1b8c921f-de3a-4274-b735-e6e6ba36c7f4",
+      "type": "table",
+      "label": "fact_orders",
+      "description": "Fact table",
+      "position": {
+        "x": -102.69490730386453,
+        "y": -668.5172904093666
+      },
+      "zIndex": 50,
+      "customColors": {
+        "backgroundColor": "#fff7ed",
+        "borderColor": "#f97316"
+      },
+      "metadata": {
+        "sourceId": "node-fact-orders",
+        "width": 289,
+        "height": 481,
+        "family": "gold",
+        "resizedHeight": true
+      },
+      "columns": [
+        {
+          "id": "3fc2bdd0-c5a2-4e9f-bfd4-60253f6e15fe",
+          "name": "order_id",
+          "type": "varchar(32)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(32)",
+            "datatype": "varchar(32)",
+            "isPrimaryKey": true,
+            "isForeignKey": false,
+            "columnIndex": 0
+          }
+        },
+        {
+          "id": "7b80053a-9174-4b9e-b120-9c5bc193a093",
+          "name": "customer_id",
+          "type": "varchar(32)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(32)",
+            "datatype": "varchar(32)",
+            "isPrimaryKey": false,
+            "isForeignKey": true,
+            "columnIndex": 1
+          }
+        },
+        {
+          "id": "45f2a568-2888-40e3-9f93-b4d82943b5bd",
+          "name": "purchase_date_key",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": true,
+            "columnIndex": 2
+          }
+        },
+        {
+          "id": "bb5d7e13-78da-40c9-add5-ebd2e10a14c0",
+          "name": "order_status",
+          "type": "varchar(20)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(20)",
+            "datatype": "varchar(20)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 3
+          }
+        },
+        {
+          "id": "6c85baa4-3c17-42d3-9b75-084f8d5b94f2",
+          "name": "purchase_ts",
+          "type": "timestamp",
+          "definition": "",
+          "customAttributes": {
+            "type": "timestamp",
+            "datatype": "timestamp",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 4
+          }
+        },
+        {
+          "id": "40022538-9291-463e-8549-c02ceec74c89",
+          "name": "approved_ts",
+          "type": "timestamp",
+          "definition": "",
+          "customAttributes": {
+            "type": "timestamp",
+            "datatype": "timestamp",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 5
+          }
+        },
+        {
+          "id": "092d8723-170a-4174-aae9-527332ed8d3e",
+          "name": "delivered_carrier_ts",
+          "type": "timestamp",
+          "definition": "",
+          "customAttributes": {
+            "type": "timestamp",
+            "datatype": "timestamp",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 6
+          }
+        },
+        {
+          "id": "6220e753-6429-4a29-9635-b9741487cc9c",
+          "name": "delivered_customer_ts",
+          "type": "timestamp",
+          "definition": "",
+          "customAttributes": {
+            "type": "timestamp",
+            "datatype": "timestamp",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 7
+          }
+        },
+        {
+          "id": "a6679aca-9634-4b97-bd5e-954d8ddebd79",
+          "name": "estimated_delivery_ts",
+          "type": "timestamp",
+          "definition": "",
+          "customAttributes": {
+            "type": "timestamp",
+            "datatype": "timestamp",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 8
+          }
+        },
+        {
+          "id": "65b3b462-3ca0-49ab-8b10-488d4ab6dab4",
+          "name": "item_count",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 9
+          }
+        },
+        {
+          "id": "7355cfcb-29ca-4b6d-88f6-374c3d781306",
+          "name": "total_price",
+          "type": "numeric(12,2)",
+          "definition": "",
+          "customAttributes": {
+            "type": "numeric(12,2)",
+            "datatype": "numeric(12,2)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 10
+          }
+        },
+        {
+          "id": "e71089e0-ed40-4cab-a66c-bf232806a1ad",
+          "name": "total_freight",
+          "type": "numeric(12,2)",
+          "definition": "",
+          "customAttributes": {
+            "type": "numeric(12,2)",
+            "datatype": "numeric(12,2)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 11
+          }
+        },
+        {
+          "id": "fa59c473-a57d-48c7-98d4-7469d021b8eb",
+          "name": "payment_total",
+          "type": "numeric(12,2)",
+          "definition": "",
+          "customAttributes": {
+            "type": "numeric(12,2)",
+            "datatype": "numeric(12,2)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 12
+          }
+        },
+        {
+          "id": "185730a9-59bd-4c10-b610-4a510c797b8c",
+          "name": "delivery_days",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 13
+          }
+        },
+        {
+          "id": "b8339334-14c5-41de-ac53-47f77677a7c7",
+          "name": "delivery_delay_days",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 14
+          }
+        },
+        {
+          "id": "e78cedbd-dd98-4b6b-afb2-2e3a609d8125",
+          "name": "is_late",
+          "type": "boolean",
+          "definition": "",
+          "customAttributes": {
+            "type": "boolean",
+            "datatype": "boolean",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 15
+          }
+        }
+      ],
+      "createdAt": "2026-12-09T03:39:58.557Z",
+      "updatedAt": "2026-12-09T04:25:05.144Z"
+    },
+    {
+      "id": "20623b88-a9b3-4ee3-aac1-4921d0262514",
+      "type": "table",
+      "label": "fact_order_items",
+      "description": "Fact table",
+      "position": {
+        "x": -97.19490730386453,
+        "y": -1002.1347146911443
+      },
+      "zIndex": 50,
+      "customColors": {
+        "backgroundColor": "#fff7ed",
+        "borderColor": "#f97316"
+      },
+      "metadata": {
+        "sourceId": "node-fact-order-items",
+        "width": 278,
+        "height": 311,
+        "family": "gold",
+        "resizedHeight": true
+      },
+      "columns": [
+        {
+          "id": "34819f94-894d-4c03-964d-bd37ec52f43b",
+          "name": "order_id",
+          "type": "varchar(32)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(32)",
+            "datatype": "varchar(32)",
+            "isPrimaryKey": true,
+            "isForeignKey": false,
+            "columnIndex": 0
+          }
+        },
+        {
+          "id": "302b98f3-860a-4dcc-9be3-ca5b490eba40",
+          "name": "order_item_id",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": true,
+            "isForeignKey": false,
+            "columnIndex": 1
+          }
+        },
+        {
+          "id": "cae54ee9-f118-45dc-be9a-d6f76717f037",
+          "name": "product_id",
+          "type": "varchar(32)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(32)",
+            "datatype": "varchar(32)",
+            "isPrimaryKey": false,
+            "isForeignKey": true,
+            "columnIndex": 2
+          }
+        },
+        {
+          "id": "12d8fe5d-ecd2-4b20-8426-7f24001c6372",
+          "name": "seller_id",
+          "type": "varchar(32)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(32)",
+            "datatype": "varchar(32)",
+            "isPrimaryKey": false,
+            "isForeignKey": true,
+            "columnIndex": 3
+          }
+        },
+        {
+          "id": "53618e5c-3f1b-4023-8da7-3a0a28f59651",
+          "name": "customer_id",
+          "type": "varchar(32)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(32)",
+            "datatype": "varchar(32)",
+            "isPrimaryKey": false,
+            "isForeignKey": true,
+            "columnIndex": 4
+          }
+        },
+        {
+          "id": "6a143f88-cf03-40ef-b250-7d8856afc5df",
+          "name": "purchase_date_key",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": true,
+            "columnIndex": 5
+          }
+        },
+        {
+          "id": "737dbb54-c34d-4b9f-8fb3-5f87a3656626",
+          "name": "shipping_limit_ts",
+          "type": "timestamp",
+          "definition": "",
+          "customAttributes": {
+            "type": "timestamp",
+            "datatype": "timestamp",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 6
+          }
+        },
+        {
+          "id": "121a7f63-c42c-4814-9a00-4d8572240ce4",
+          "name": "price",
+          "type": "numeric(12,2)",
+          "definition": "",
+          "customAttributes": {
+            "type": "numeric(12,2)",
+            "datatype": "numeric(12,2)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 7
+          }
+        },
+        {
+          "id": "3efd004b-f87b-48bb-b6fc-ac13e22a72b7",
+          "name": "freight_value",
+          "type": "numeric(12,2)",
+          "definition": "",
+          "customAttributes": {
+            "type": "numeric(12,2)",
+            "datatype": "numeric(12,2)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 8
+          }
+        }
+      ],
+      "createdAt": "2026-12-09T03:39:58.586Z",
+      "updatedAt": "2026-12-09T04:25:05.144Z"
+    },
+    {
+      "id": "055a6c84-5974-4aa8-a65f-8ff257d54950",
+      "type": "table",
+      "label": "fact_payments",
+      "description": "Fact table",
+      "position": {
+        "x": -102.69490730386453,
+        "y": -155.78405392672911
+      },
+      "zIndex": 50,
+      "customColors": {
+        "backgroundColor": "#fff7ed",
+        "borderColor": "#f97316"
+      },
+      "metadata": {
+        "sourceId": "node-fact-payments",
+        "width": 287,
+        "height": 250,
+        "family": "gold",
+        "resizedHeight": true
+      },
+      "columns": [
+        {
+          "id": "33f6aaaa-35ea-4bd4-ae35-07020d88b7e3",
+          "name": "order_id",
+          "type": "varchar(32)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(32)",
+            "datatype": "varchar(32)",
+            "isPrimaryKey": true,
+            "isForeignKey": false,
+            "columnIndex": 0
+          }
+        },
+        {
+          "id": "ab92ef47-b297-46d4-8df1-042617a1c16a",
+          "name": "payment_sequential",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": true,
+            "isForeignKey": false,
+            "columnIndex": 1
+          }
+        },
+        {
+          "id": "c42741a9-8786-417a-a7f2-0214ac1b127d",
+          "name": "customer_id",
+          "type": "varchar(32)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(32)",
+            "datatype": "varchar(32)",
+            "isPrimaryKey": false,
+            "isForeignKey": true,
+            "columnIndex": 2
+          }
+        },
+        {
+          "id": "8a3b8e2d-f016-4f0a-a96a-87879e722da0",
+          "name": "purchase_date_key",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": true,
+            "columnIndex": 3
+          }
+        },
+        {
+          "id": "860a0611-f107-4033-9434-986cf86ba1b6",
+          "name": "payment_type",
+          "type": "varchar(20)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(20)",
+            "datatype": "varchar(20)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 4
+          }
+        },
+        {
+          "id": "65a4885f-c65a-4e8d-b54c-9e6beb88d393",
+          "name": "payment_installments",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 5
+          }
+        },
+        {
+          "id": "10bdca71-1889-417a-9742-6804a31f370b",
+          "name": "payment_value",
+          "type": "numeric(12,2)",
+          "definition": "",
+          "customAttributes": {
+            "type": "numeric(12,2)",
+            "datatype": "numeric(12,2)",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 6
+          }
+        }
+      ],
+      "createdAt": "2026-12-09T03:39:58.610Z",
+      "updatedAt": "2026-12-09T04:25:05.144Z"
+    },
+    {
+      "id": "ff1d375d-dadf-4559-9ac1-72d021d704c7",
+      "type": "table",
+      "label": "fact_reviews",
+      "description": "Fact table",
+      "position": {
+        "x": -106.89046197629777,
+        "y": 111.84538407351104
+      },
+      "zIndex": 50,
+      "customColors": {
+        "backgroundColor": "#fff7ed",
+        "borderColor": "#f97316"
+      },
+      "metadata": {
+        "sourceId": "node-fact-reviews",
+        "width": 282,
+        "height": 333,
+        "family": "gold",
+        "resizedHeight": true
+      },
+      "columns": [
+        {
+          "id": "37be867e-7edd-4468-98c0-680430356ef5",
+          "name": "review_id",
+          "type": "varchar(32)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(32)",
+            "datatype": "varchar(32)",
+            "isPrimaryKey": true,
+            "isForeignKey": false,
+            "columnIndex": 0
+          }
+        },
+        {
+          "id": "dfb53a8a-d0f6-4def-b2b5-238134120b89",
+          "name": "order_id",
+          "type": "varchar(32)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(32)",
+            "datatype": "varchar(32)",
+            "isPrimaryKey": true,
+            "isForeignKey": false,
+            "columnIndex": 1
+          }
+        },
+        {
+          "id": "e946ec88-4a20-4860-b356-66f63f07aaa8",
+          "name": "customer_id",
+          "type": "varchar(32)",
+          "definition": "",
+          "customAttributes": {
+            "type": "varchar(32)",
+            "datatype": "varchar(32)",
+            "isPrimaryKey": false,
+            "isForeignKey": true,
+            "columnIndex": 2
+          }
+        },
+        {
+          "id": "ffdc8fcd-a1cc-4063-b0f1-3c5c7f397b6e",
+          "name": "creation_date_key",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": true,
+            "columnIndex": 3
+          }
+        },
+        {
+          "id": "d91cd623-c1f1-4b10-aa76-f427ee8a7868",
+          "name": "review_score",
+          "type": "integer",
+          "definition": "",
+          "customAttributes": {
+            "type": "integer",
+            "datatype": "integer",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 4
+          }
+        },
+        {
+          "id": "f7f38a67-a9e5-46dc-a940-f47768430bbd",
+          "name": "review_comment_title",
+          "type": "text",
+          "definition": "",
+          "customAttributes": {
+            "type": "text",
+            "datatype": "text",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 5
+          }
+        },
+        {
+          "id": "dbd1cd2f-76a7-411d-b4ec-0c09590efbc8",
+          "name": "review_comment_message",
+          "type": "text",
+          "definition": "",
+          "customAttributes": {
+            "type": "text",
+            "datatype": "text",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 6
+          }
+        },
+        {
+          "id": "313f1f9c-2340-4157-ab3e-d10fcda2da11",
+          "name": "review_creation_ts",
+          "type": "timestamp",
+          "definition": "",
+          "customAttributes": {
+            "type": "timestamp",
+            "datatype": "timestamp",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 7
+          }
+        },
+        {
+          "id": "0e4194b9-f268-4210-8791-6223266c2264",
+          "name": "review_answer_ts",
+          "type": "timestamp",
+          "definition": "",
+          "customAttributes": {
+            "type": "timestamp",
+            "datatype": "timestamp",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 8
+          }
+        },
+        {
+          "id": "242c6590-3ec4-4d6e-b5f4-735f9a0f1ac0",
+          "name": "response_time_hours",
+          "type": "double precision",
+          "definition": "",
+          "customAttributes": {
+            "type": "double precision",
+            "datatype": "double precision",
+            "isPrimaryKey": false,
+            "isForeignKey": false,
+            "columnIndex": 9
+          }
+        }
+      ],
+      "createdAt": "2026-12-09T03:39:58.636Z",
+      "updatedAt": "2026-12-09T04:25:05.144Z"
+    },
+    {
+      "id": "e472eb23-2b61-4bb9-aca4-ef6f8d70e092",
+      "type": "textBox",
+      "label": "Text",
+      "position": {
+        "x": -1558.6751219025803,
+        "y": -755.6041696593021
+      },
+      "zIndex": 50,
+      "metadata": {
+        "width": 621,
+        "height": 109,
+        "fontSize": 40,
+        "fontWeight": "600",
+        "textAlign": "center",
+        "textColor": "#57534E",
+        "backgroundColor": "transparent",
+        "borderColor": "transparent",
+        "borderWidth": 0,
+        "padding": 8,
+        "rotation": 0,
+        "text": "Gold Layer: Star Schema",
+        "textVAlign": "center"
+      },
+      "createdAt": "2026-12-09T04:25:05.144Z",
+      "updatedAt": "2026-12-09T04:25:05.144Z"
+    },
+    {
+      "id": "cafc6181-6744-4db5-8e00-bae8de120460",
+      "type": "textBox",
+      "label": "Text",
+      "position": {
+        "x": -1648.1751219025803,
+        "y": -895.6041696593021
+      },
+      "zIndex": 50,
+      "metadata": {
+        "width": 800,
+        "height": 140,
+        "fontSize": 50,
+        "fontWeight": "bold",
+        "textAlign": "center",
+        "textColor": "#57534E",
+        "backgroundColor": "transparent",
+        "borderColor": "#A8A29E",
+        "borderWidth": 0,
+        "padding": 8,
+        "rotation": 0,
+        "text": "Olist E-Commerce Lakehouse",
+        "textVAlign": "center"
+      },
+      "createdAt": "2026-12-09T04:25:05.144Z",
+      "updatedAt": "2026-12-09T04:25:05.144Z"
+    },
+    {
+      "id": "5a6c7677-3346-42c5-b330-29c73488a216",
+      "type": "textBox",
+      "label": "Text",
+      "position": {
+        "x": -1482.6751219025803,
+        "y": -577.7840539267291
+      },
+      "zIndex": 50,
+      "metadata": {
+        "width": 469,
+        "height": 422,
+        "fontSize": 17,
+        "fontWeight": "600",
+        "textAlign": "center",
+        "textColor": "#1C1917",
+        "backgroundColor": "#c2bfbd",
+        "borderColor": "#1C1917",
+        "borderWidth": 2,
+        "padding": 16,
+        "rotation": 0,
+        "borderRadius": 23,
+        "textVAlign": "center",
+        "text": "\n\n\n\n\n- Star schema with 4 fact tables (orders, order items, payments, reviews) and 4 dimensions (customer, seller, product, date),\n\n- order_id is a degenerate dimension, so the facts are not linked to each other.\n\n- Geolocation is collapsed to one row per zip code.\n\n- "
+      },
+      "createdAt": "2026-12-09T04:25:05.144Z",
+      "updatedAt": "2026-12-09T04:25:05.144Z"
+    },
+    {
+      "id": "bb84cfcf-b675-4013-9a12-dd30666568a5",
+      "type": "textBox",
+      "label": "Text",
+      "position": {
+        "x": -1347.1751219025803,
+        "y": -553.1684109762314
+      },
+      "zIndex": 50,
+      "metadata": {
+        "width": 198,
+        "height": 57,
+        "fontSize": 19,
+        "fontWeight": "bold",
+        "textAlign": "center",
+        "textColor": "#374151",
+        "backgroundColor": "transparent",
+        "borderColor": "transparent",
+        "borderWidth": 0,
+        "padding": 8,
+        "rotation": 0,
+        "text": "MODEL NOTES",
+        "textVAlign": "center"
+      },
+      "createdAt": "2026-12-09T04:25:05.144Z",
+      "updatedAt": "2026-12-09T04:25:05.144Z"
+    }
+  ],
+  "edges": [],
+  "lineageRelationships": [
+    {
+      "id": "lineage-1796787598639-8rw404r",
+      "sourceNodeId": "c9c57333-1e95-4c1c-aa16-d56ac16cad68",
+      "targetNodeId": "1b8c921f-de3a-4274-b735-e6e6ba36c7f4",
+      "sourceIndicatorId": "d8b884f6-270c-4535-b25a-06592bf1c850",
+      "targetIndicatorId": "7b80053a-9174-4b9e-b120-9c5bc193a093",
+      "joinType": "lookup",
+      "description": "Foreign key",
+      "createdAt": "2026-12-09T03:39:58.639Z",
+      "updatedAt": "2026-12-09T03:39:58.639Z"
+    },
+    {
+      "id": "lineage-1796787598639-d25n3so",
+      "sourceNodeId": "43c71896-b2c3-423b-b7cd-57e3cb5dfcdc",
+      "targetNodeId": "1b8c921f-de3a-4274-b735-e6e6ba36c7f4",
+      "sourceIndicatorId": "3a0e82d0-f938-4e22-946b-cc092d3852d5",
+      "targetIndicatorId": "45f2a568-2888-40e3-9f93-b4d82943b5bd",
+      "joinType": "lookup",
+      "description": "Foreign key",
+      "createdAt": "2026-12-09T03:39:58.639Z",
+      "updatedAt": "2026-12-09T03:57:48.589Z",
+      "sourceHandleSide": "left",
+      "targetHandleSide": "right"
+    },
+    {
+      "id": "lineage-1796787598639-lwwykpe",
+      "sourceNodeId": "dadb9ac1-da69-4bfb-9f0a-5a21f08d784c",
+      "targetNodeId": "20623b88-a9b3-4ee3-aac1-4921d0262514",
+      "sourceIndicatorId": "e5edb10f-9588-42b0-b72e-ea241072ba06",
+      "targetIndicatorId": "cae54ee9-f118-45dc-be9a-d6f76717f037",
+      "joinType": "lookup",
+      "description": "Foreign key",
+      "createdAt": "2026-12-09T03:39:58.639Z",
+      "updatedAt": "2026-12-09T03:39:58.639Z"
+    },
+    {
+      "id": "lineage-1796787598639-jwzm3o3",
+      "sourceNodeId": "52fd0043-c7e2-47cb-9756-66e631dad4b7",
+      "targetNodeId": "20623b88-a9b3-4ee3-aac1-4921d0262514",
+      "sourceIndicatorId": "0b14f56f-af93-4ec2-913f-6ba1b8d6cf1e",
+      "targetIndicatorId": "12d8fe5d-ecd2-4b20-8426-7f24001c6372",
+      "joinType": "lookup",
+      "description": "Foreign key",
+      "createdAt": "2026-12-09T03:39:58.639Z",
+      "updatedAt": "2026-12-09T03:59:50.454Z",
+      "sourceHandleSide": "left",
+      "targetHandleSide": "right"
+    },
+    {
+      "id": "lineage-1796787598639-tn97e3i",
+      "sourceNodeId": "c9c57333-1e95-4c1c-aa16-d56ac16cad68",
+      "targetNodeId": "20623b88-a9b3-4ee3-aac1-4921d0262514",
+      "sourceIndicatorId": "d8b884f6-270c-4535-b25a-06592bf1c850",
+      "targetIndicatorId": "53618e5c-3f1b-4023-8da7-3a0a28f59651",
+      "joinType": "lookup",
+      "description": "Foreign key",
+      "createdAt": "2026-12-09T03:39:58.639Z",
+      "updatedAt": "2026-12-09T03:39:58.639Z"
+    },
+    {
+      "id": "lineage-1796787598639-ttf35md",
+      "sourceNodeId": "43c71896-b2c3-423b-b7cd-57e3cb5dfcdc",
+      "targetNodeId": "20623b88-a9b3-4ee3-aac1-4921d0262514",
+      "sourceIndicatorId": "3a0e82d0-f938-4e22-946b-cc092d3852d5",
+      "targetIndicatorId": "6a143f88-cf03-40ef-b250-7d8856afc5df",
+      "joinType": "lookup",
+      "description": "Foreign key",
+      "createdAt": "2026-12-09T03:39:58.639Z",
+      "updatedAt": "2026-12-09T03:57:31.236Z",
+      "sourceHandleSide": "left",
+      "targetHandleSide": "right"
+    },
+    {
+      "id": "lineage-1796787598639-v67n52r",
+      "sourceNodeId": "c9c57333-1e95-4c1c-aa16-d56ac16cad68",
+      "targetNodeId": "055a6c84-5974-4aa8-a65f-8ff257d54950",
+      "sourceIndicatorId": "d8b884f6-270c-4535-b25a-06592bf1c850",
+      "targetIndicatorId": "c42741a9-8786-417a-a7f2-0214ac1b127d",
+      "joinType": "lookup",
+      "description": "Foreign key",
+      "createdAt": "2026-12-09T03:39:58.639Z",
+      "updatedAt": "2026-12-09T03:39:58.639Z"
+    },
+    {
+      "id": "lineage-1796787598639-p6e68wf",
+      "sourceNodeId": "43c71896-b2c3-423b-b7cd-57e3cb5dfcdc",
+      "targetNodeId": "055a6c84-5974-4aa8-a65f-8ff257d54950",
+      "sourceIndicatorId": "3a0e82d0-f938-4e22-946b-cc092d3852d5",
+      "targetIndicatorId": "8a3b8e2d-f016-4f0a-a96a-87879e722da0",
+      "joinType": "lookup",
+      "description": "Foreign key",
+      "createdAt": "2026-12-09T03:39:58.639Z",
+      "updatedAt": "2026-12-09T03:57:53.119Z",
+      "sourceHandleSide": "left",
+      "targetHandleSide": "right"
+    },
+    {
+      "id": "lineage-1796787598639-724p546",
+      "sourceNodeId": "c9c57333-1e95-4c1c-aa16-d56ac16cad68",
+      "targetNodeId": "ff1d375d-dadf-4559-9ac1-72d021d704c7",
+      "sourceIndicatorId": "d8b884f6-270c-4535-b25a-06592bf1c850",
+      "targetIndicatorId": "e946ec88-4a20-4860-b356-66f63f07aaa8",
+      "joinType": "lookup",
+      "description": "Foreign key",
+      "createdAt": "2026-12-09T03:39:58.639Z",
+      "updatedAt": "2026-12-09T03:39:58.639Z"
+    },
+    {
+      "id": "lineage-1796787598639-6i0vm7e",
+      "sourceNodeId": "43c71896-b2c3-423b-b7cd-57e3cb5dfcdc",
+      "targetNodeId": "ff1d375d-dadf-4559-9ac1-72d021d704c7",
+      "sourceIndicatorId": "3a0e82d0-f938-4e22-946b-cc092d3852d5",
+      "targetIndicatorId": "ffdc8fcd-a1cc-4063-b0f1-3c5c7f397b6e",
+      "joinType": "lookup",
+      "description": "Foreign key",
+      "createdAt": "2026-12-09T03:39:58.639Z",
+      "updatedAt": "2026-12-09T03:58:17.206Z",
+      "sourceHandleSide": "left",
+      "targetHandleSide": "right"
+    }
+  ],
+  "aiConversation": [
+    {
+      "role": "user",
+      "content": "CREATE TABLE dim_date (\n  date_key      integer PRIMARY KEY,        -- yyyymmdd\n  full_date     date NOT NULL,\n  year          integer,\n  quarter       integer,\n  month         integer,\n  month_name    varchar(20),\n  week_of_year  integer,\n  day_of_week   integer,\n  day_name      varchar(20),\n  is_weekend    boolean\n);\n\nCREATE TABLE dim_customer (\n  customer_id         varchar(32) PRIMARY KEY,\n  customer_unique_id  varchar(32) NOT NULL,\n  zip_code_prefix     varchar(5),\n  city                varchar(100),\n  state               char(2),\n  lat                 double precision,\n  lng                 double precision\n);\n\nCREATE TABLE dim_seller (\n  seller_id        varchar(32) PRIMARY KEY,\n  zip_code_prefix  varchar(5),\n  city             varchar(100),\n  state            char(2),\n  lat              double precision,\n  lng              double precision\n);\n\nCREATE TABLE dim_product (\n  product_id          varchar(32) PRIMARY KEY,\n  category_portuguese varchar(100),\n  category_english    varchar(100),\n  name_length         integer,\n  description_length  integer,\n  photos_qty          integer,\n  weight_g            double precision,\n  length_cm           double precision,\n  height_cm           double precision,\n  width_cm            double precision\n);\n\nCREATE TABLE fact_orders (\n  order_id               varchar(32) PRIMARY KEY,\n  customer_id            varchar(32) REFERENCES dim_customer(customer_id),\n  purchase_date_key      integer REFERENCES dim_date(date_key),\n  order_status           varchar(20),\n  purchase_ts            timestamp,\n  approved_ts            timestamp,\n  delivered_carrier_ts   timestamp,\n  delivered_customer_ts  timestamp,\n  estimated_delivery_ts  timestamp,\n  item_count             integer,\n  total_price            numeric(12,2),\n  total_freight          numeric(12,2),\n  payment_total          numeric(12,2),\n  delivery_days          integer,\n  delivery_delay_days    integer,\n  is_late                boolean\n);\n\nCREATE TABLE fact_order_items (\n  order_id           varchar(32),\n  order_item_id      integer,\n  product_id         varchar(32) REFERENCES dim_product(product_id),\n  seller_id          varchar(32) REFERENCES dim_seller(seller_id),\n  customer_id        varchar(32) REFERENCES dim_customer(customer_id),\n  purchase_date_key  integer REFERENCES dim_date(date_key),\n  shipping_limit_ts  timestamp,\n  price              numeric(12,2),\n  freight_value      numeric(12,2),\n  PRIMARY KEY (order_id, order_item_id)\n);\n\nCREATE TABLE fact_payments (\n  order_id              varchar(32),\n  payment_sequential    integer,\n  customer_id           varchar(32) REFERENCES dim_customer(customer_id),\n  purchase_date_key     integer REFERENCES dim_date(date_key),\n  payment_type          varchar(20),\n  payment_installments  integer,\n  payment_value         numeric(12,2),\n  PRIMARY KEY (order_id, payment_sequential)\n);\n\nCREATE TABLE fact_reviews (\n  review_id               varchar(32),\n  order_id                varchar(32),\n  customer_id             varchar(32) REFERENCES dim_customer(customer_id),\n  creation_date_key       integer REFERENCES dim_date(date_key),\n  review_score            integer,\n  review_comment_title    text,\n  review_comment_message  text,\n  review_creation_ts      timestamp,\n  review_answer_ts        timestamp,\n  response_time_hours     double precision,\n  PRIMARY KEY (review_id, order_id)\n);",
+      "timestamp": "2026-12-09T03:39:57.179Z",
+      "versionId": "v-1796787597179-aaknli",
+      "checkpoint": {
+        "nodes": [],
+        "edges": [],
+        "lineageRelationships": []
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "Drew the diagram from the pasted SQL: 8 nodes and 0 connections.",
+      "timestamp": "2026-12-09T03:39:58.647Z",
+      "followUpPrompts": [],
+      "mode": "rebuild",
+      "changes": {
+        "added": [
+          {
+            "id": "43c71896-b2c3-423b-b7cd-57e3cb5dfcdc",
+            "label": "dim_date",
+            "type": "table"
+          },
+          {
+            "id": "c9c57333-1e95-4c1c-aa16-d56ac16cad68",
+            "label": "dim_customer",
+            "type": "table"
+          },
+          {
+            "id": "52fd0043-c7e2-47cb-9756-66e631dad4b7",
+            "label": "dim_seller",
+            "type": "table"
+          },
+          {
+            "id": "dadb9ac1-da69-4bfb-9f0a-5a21f08d784c",
+            "label": "dim_product",
+            "type": "table"
+          },
+          {
+            "id": "1b8c921f-de3a-4274-b735-e6e6ba36c7f4",
+            "label": "fact_orders",
+            "type": "table"
+          },
+          {
+            "id": "20623b88-a9b3-4ee3-aac1-4921d0262514",
+            "label": "fact_order_items",
+            "type": "table"
+          },
+          {
+            "id": "055a6c84-5974-4aa8-a65f-8ff257d54950",
+            "label": "fact_payments",
+            "type": "table"
+          },
+          {
+            "id": "ff1d375d-dadf-4559-9ac1-72d021d704c7",
+            "label": "fact_reviews",
+            "type": "table"
+          }
+        ],
+        "removed": [],
+        "replaced": [],
+        "renamed": [],
+        "retyped": [],
+        "restyled": [],
+        "updated": [],
+        "reparented": [],
+        "columnsChanged": [],
+        "edgesAdded": [],
+        "edgesRemoved": [],
+        "edgesChanged": [],
+        "notesAdded": [],
+        "notesRemoved": [],
+        "notesChanged": [],
+        "zonesChanged": [],
+        "moved": {
+          "count": 0,
+          "relayout": false
+        },
+        "lineage": {
+          "added": 10,
+          "removed": 0
+        }
+      },
+      "docCounts": {
+        "nodes": 8,
+        "edges": 0,
+        "zones": 0
+      },
+      "forVersion": "v-1796787597179-aaknli"
+    }
+  ],
+  "createdAt": "2026-12-09T03:33:12.702Z",
+  "updatedAt": "2026-12-09T04:25:05.145Z",
+  "indicators": [],
+  "nodeIndicators": []
+}
