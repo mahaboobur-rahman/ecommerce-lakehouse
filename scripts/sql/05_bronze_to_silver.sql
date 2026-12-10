@@ -173,5 +173,20 @@ SELECT DISTINCT
 FROM olist_bronze.geolocation;
 
 
+--==========zip-level_geolocation==========
+CREATE TABLE olist_silver.geolocation_zip
+WITH (
+    format = 'PARQUET',
+    write_compression = 'SNAPPY',
+    external_location = 's3://rahman-ecommerce-lakehouse/silver/olist/geolocation_zip/'
+) AS
+SELECT
+    geolocation_zip_code_prefix AS zip_code_prefix,
+    AVG(geolocation_lat)        AS lat,
+    AVG(geolocation_lng)        AS lng
+FROM olist_silver.geolocation
+WHERE geolocation_lat BETWEEN -34 AND 6
+  AND geolocation_lng BETWEEN -74 AND -34
+GROUP BY 1;
 
     
