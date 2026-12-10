@@ -23,7 +23,7 @@ FROM (
 ) AS days;
 
 
---=============dimm_customers============
+--=============dim_customers============
 CREATE TABLE olist_gold.dim_customer
 WITH (
     format = 'PARQUET',
