@@ -271,6 +271,3 @@ This project demonstrates practical implementation of:
 - Power BI is used for analytical reporting and visualization.
 - The project focuses primarily on data ingestion, storage, transformation, and dimensional modeling.
 
-## License
-
-This project is licensed under the MIT License. See the `LICENSE` file for details.
