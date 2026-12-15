@@ -1,18 +1,24 @@
 # Olist E-Commerce Data Lakehouse
 
-An AWS-based data engineering project that transforms raw Brazilian e-commerce data into structured analytical datasets using Amazon S3, Amazon Athena, Python, and SQL.
+An end-to-end data engineering project built on AWS to process and transform Brazilian e-commerce data into structured datasets for analytics and reporting.
 
-The project implements a Medallion Architecture (Bronze, Silver, and Gold) to organize, clean, transform, and model the Olist dataset for analytical workloads.
+The project uses Amazon S3 for storage, Amazon Athena for SQL-based data processing, and Python with Boto3 for data ingestion. It follows a Medallion Architecture (Bronze, Silver, and Gold) to progressively transform raw data into clean, analytics-ready datasets.
+
+The goal of this project was to build a practical cloud-based data lakehouse and understand how data moves from its original source to a structure that can be used for business reporting.
+
+---
 
 ## Project Overview
 
-This project demonstrates the development of a cloud-based data lakehouse using AWS services and SQL-driven transformations.
+For this project, I worked with the publicly available [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), which contains information about customers, orders, products, sellers, payments, reviews, and geolocation.
 
-The pipeline starts with the publicly available Olist Brazilian E-Commerce dataset. The source files are uploaded to Amazon S3 using Python and Boto3, where they are organized into different processing layers.
+I started by exploring the source CSV files to understand their structure, relationships, and data quality. Once I had a better understanding of the dataset, I used Python and Boto3 to upload the files to Amazon S3.
 
-Amazon Athena is used to query and transform the data, while Parquet is used as the storage format for the processed layers to improve analytical query efficiency.
+From there, I used Amazon Athena to create external tables and perform SQL-based transformations across the different data layers. The processed datasets are stored in Parquet format to make them more suitable for analytical queries.
 
-The final Gold layer contains a dimensional data model consisting of four fact tables and four dimension tables. The Gold layer is also connected to Power BI through an ODBC connection to support analytical reporting.
+The final Gold layer contains a dimensional data model with four fact tables and four dimension tables. I connected these datasets to Power BI through the Amazon Athena ODBC driver to build an analytical dashboard.
+
+---
 
 ## Architecture
 
@@ -20,98 +26,127 @@ The final Gold layer contains a dimensional data model consisting of four fact t
 
 ### Data Flow
 
-1. **Data Exploration:** Examined the source CSV files using SQL Server Management Studio (SSMS) to understand the data structure, relationships, and quality before loading them into AWS.
+The pipeline follows these steps:
+
+1. **Data Exploration:** Explored the source CSV files using SQL Server Management Studio (SSMS) to understand the data structure, relationships, and potential data quality issues.
 2. **Data Ingestion:** Used Python and Boto3 to upload the source files to Amazon S3.
-3. **Bronze Layer:** Created external tables in Athena to access the raw CSV files and converted the data into Parquet format.
-4. **Silver Layer:** Applied SQL transformations to clean, standardize, and prepare the data for analytical modeling.
-5. **Gold Layer:** Created fact and dimension tables to support analytical queries and reporting.
-6. **Data Consumption:** Connected Amazon Athena to Power BI using an ODBC driver and imported the Gold layer data to build a dashboard.
+3. **Bronze Layer:** Registered the raw CSV files as external tables in Amazon Athena and converted them into Parquet format.
+4. **Silver Layer:** Applied SQL transformations to clean, standardize, and prepare the datasets for analytical use.
+5. **Gold Layer:** Built fact and dimension tables using dimensional modelling principles.
+6. **Data Consumption:** Connected Amazon Athena to Power BI through an ODBC driver and imported the Gold layer datasets to create an analytical dashboard.
+
+---
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Amazon S3 | Cloud object storage and data lake |
-| Amazon Athena | Serverless SQL querying and transformations |
-| AWS Boto3 | Programmatic data ingestion into S3 |
-| Python | Ingestion scripting |
-| SQL | Data exploration, transformation, and modeling |
-| Parquet | Columnar storage format |
+| Amazon S3 | Cloud storage for raw and processed datasets |
+| Amazon Athena | Serverless SQL querying and data transformations |
+| AWS Boto3 | Programmatic upload of source files to S3 |
+| Python | Data ingestion scripting |
+| SQL | Data exploration, cleaning, transformation, and modelling |
+| Apache Parquet | Columnar storage format for processed datasets |
 | SQL Server Management Studio | Initial source data exploration |
 | Amazon Athena ODBC Driver | Connectivity between Athena and Power BI |
 | Power BI | Data visualization and analytical reporting |
 | Git & GitHub | Version control and project documentation |
 
-## Medallion Architecture
+---
 
-The project follows a three-layer Medallion Architecture.
+## Data Architecture
+
+The project uses a Medallion Architecture with three main processing layers: Bronze, Silver, and Gold.
+
+The Raw layer acts as the initial landing zone for the original source files before they enter the processing layers.
 
 | Layer | Storage Format | Description |
 |---|---|---|
 | Raw | CSV | Original source files uploaded to Amazon S3 |
-| Bronze | Parquet | Data converted from raw CSV into a query-efficient format |
+| Bronze | Parquet | Source data converted into a query-efficient format |
 | Silver | Parquet | Cleaned and standardized datasets |
 | Gold | Parquet | Business-oriented fact and dimension tables |
 
 ### Raw Layer
 
-Stores the original Olist dataset files in CSV format.
+The Raw layer stores the original Olist dataset files in CSV format.
 
-The source data includes information about customers, orders, order items, payments, reviews, products, sellers, and geolocation.
+The source data includes information about:
+
+- Customers
+- Orders
+- Order items
+- Payments
+- Reviews
+- Products
+- Sellers
+- Geolocation
+
+The original files are preserved in S3 and used as the starting point for the subsequent transformations.
 
 ### Bronze Layer
 
-The raw CSV files are registered as external tables in Amazon Athena.
+The Bronze layer contains the source data in Parquet format.
 
-SQL CTAS (CREATE TABLE AS SELECT) operations are used to convert the source data into Parquet format and store the results in Amazon S3.
+I first registered the raw CSV files as external tables in Amazon Athena. Using SQL CTAS (CREATE TABLE AS SELECT) statements, I converted the data into Parquet and stored the resulting files in Amazon S3.
+
+This provides a more efficient storage format for subsequent processing and querying.
 
 ### Silver Layer
 
-The Silver layer contains cleaned and standardized datasets.
+The Silver layer focuses on data cleaning and standardization.
 
-SQL transformations are applied to prepare the data for downstream analytical modeling.
+I used SQL transformations in Athena to prepare the datasets for analytical modelling. This included addressing data quality issues and standardizing the data before moving it into the Gold layer.
 
 ### Gold Layer
 
-The Gold layer contains the final dimensional model, consisting of four fact tables and four dimension tables.
+The Gold layer contains the final analytical datasets.
+
+I designed a dimensional model consisting of four fact tables and four dimension tables. The objective was to organize transactional information and descriptive attributes into a structure that supports analytical queries and reporting.
 
 **Fact Tables**
 
 | Table | Description |
 |---|---|
-| `fact_orders` | Order-level transactional data |
-| `fact_order_items` | Individual items associated with orders |
-| `fact_reviews` | Customer review records |
-| `fact_payments` | Payment transaction records |
+| `fact_orders` | Order-level transactional information |
+| `fact_order_items` | Individual products and items associated with orders |
+| `fact_reviews` | Customer reviews and associated review information |
+| `fact_payments` | Payment transactions and payment-related information |
 
 **Dimension Tables**
 
 | Table | Description |
 |---|---|
-| `dim_date` | Date-related attributes |
-| `dim_customers` | Customer attributes |
-| `dim_sellers` | Seller attributes |
-| `dim_product` | Product attributes |
+| `dim_date` | Date attributes such as year, quarter, month, and day |
+| `dim_customers` | Customer information and geographic attributes |
+| `dim_sellers` | Seller information and geographic attributes |
+| `dim_product` | Product information and category attributes |
 
 ### Gold Layer Star Schema
 
-The Gold layer follows a dimensional modeling approach, separating transactional data into fact tables and descriptive attributes into dimension tables.
+The Gold layer follows dimensional modelling principles, separating transactional data into fact tables and descriptive information into dimension tables.
 
-The resulting star schema provides a structured foundation for analytical queries and reporting.
+This provides a structured foundation for analytical queries and makes the datasets easier to consume in reporting tools such as Power BI.
 
 ![Gold Layer Star Schema](docs/gold_layer_data_model.jpg)
 
+---
+
 ## Power BI Dashboard
 
-Amazon Athena is connected to Power BI Desktop through the Amazon Athena ODBC driver. The Gold layer data is imported into Power BI to create an analytical dashboard.
+Once the Gold layer was ready, I connected Amazon Athena to Power BI Desktop using the Amazon Athena ODBC driver.
 
-The dashboard provides a visual representation of the processed e-commerce data.
+I imported the required Gold layer tables into Power BI and built a dashboard to explore the e-commerce data from different business perspectives.
+
+The dashboard provides an overview of sales performance and other key e-commerce metrics.
 
 ![Olist Power BI Dashboard](docs/olist_sales_dashboard_png.png)
 
-The Power BI project file is available here:
+The Power BI project file is included in the repository:
 
-[View Power BI Dashboard File](docs/olist_sales_dashboard.pbix)
+[View Power BI Dashboard](docs/olist_sales_dashboard.pbix)
+
+---
 
 ## Repository Structure
 
@@ -127,23 +162,25 @@ ecommerce-lakehouse/
 │   └── olist_source_schema.drawio.png
 │
 ├── ingestion/
+│   └── upload_to_s3.py
 │
 ├── notebooks/
 │   └── 01_explore.ipynb
 │
 ├── scripts/
-│   ├── upload_to_s3.py
-│   └── sql/
-│       ├── 01_create_databases.sql
-│       ├── 02_raw_tables.sql
-│       ├── 03_bronze_ctas.sql
-│       ├── 04_ctas_silver.sql
-│       ├── 05_bronze_to_silver.sql
-│       ├── 06_gold_dimentions.sql
-│       ├── 07_gold_facts.sql
-│       └── athena_views.sql
+│   └── test.py
+│
+├── sql/
+│   ├── 01_create_databases.sql
+│   ├── 02_create_raw_tables.sql
+│   ├── 03_create_bronze_tables.sql
+│   ├── 05_create_silver_tables.sql
+│   ├── 06_create_gold_dimentions.sql
+│   ├── 07_create_gold_facts.sql
+│   └── 08_create_athena_views.sql
 │
 ├── tests/
+│   └── .gitkeep
 │
 ├── .gitignore
 ├── LICENSE
@@ -151,24 +188,28 @@ ecommerce-lakehouse/
 └── requirements.txt
 ```
 
-## Project Execution
+---
 
-The pipeline was implemented as a historical batch-processing workflow. The stages were executed manually using Python scripts and SQL queries in Amazon Athena.
+## Running the Project
+
+This project was implemented as a historical batch-processing workflow. The different stages were executed manually using Python scripts and SQL queries in Amazon Athena.
+
+The following steps describe how to set up and execute the project.
 
 ### Prerequisites
 
-- AWS account
-- Amazon S3 bucket
+Before getting started, you will need:
+
+- An AWS account
+- An Amazon S3 bucket
 - Amazon Athena
 - Python 3.x
-- AWS credentials configured locally
+- AWS CLI
 - Boto3
 - Amazon Athena ODBC driver
 - Power BI Desktop
 
-### Setup
-
-**1. Clone the repository**
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/mahaboobur-rahman/ecommerce-lakehouse.git
@@ -176,57 +217,71 @@ git clone https://github.com/mahaboobur-rahman/ecommerce-lakehouse.git
 cd ecommerce-lakehouse
 ```
 
-**2. Create a virtual environment**
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it:
+Activate the environment:
 
-Windows:
+**Windows:**
 
 ```bash
 .venv\Scripts\activate
 ```
 
-**3. Install dependencies**
+**Linux / macOS:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**4. Configure AWS credentials**
+### 4. Configure AWS Credentials
 
-Configure your AWS credentials locally using the AWS CLI:
+Configure your AWS credentials using the AWS CLI:
 
 ```bash
 aws configure
 ```
 
-Ensure that the configured IAM identity has the required permissions for Amazon S3 and Athena.
+Provide your AWS Access Key, Secret Access Key, default region, and output format.
 
-**5. Prepare the dataset**
+Make sure the configured IAM identity has the necessary permissions to access your S3 bucket and use Amazon Athena.
 
-Download the Olist Brazilian E-Commerce dataset and place the source CSV files in the expected local data directory.
+### 5. Download the Dataset
 
-**6. Upload the source files**
+Download the Olist Brazilian E-Commerce dataset from Kaggle.
 
-Review the S3 bucket and local file paths in:
+Extract the CSV files and place them in the local directory expected by the ingestion script.
+
+### 6. Upload Data to Amazon S3
+
+The ingestion script uses Python and Boto3 to upload the source files to S3.
+
+Before running it, review the bucket name and local file paths in:
 
 ```text
-scripts/upload_to_s3.py
+ingestion/upload_to_s3.py
 ```
 
-Then execute:
+Execute the script:
 
 ```bash
-python scripts/upload_to_s3.py
+python ingestion/upload_to_s3.py
 ```
 
-**7. Execute the SQL scripts**
+### 7. Execute the SQL Scripts
 
-Open the SQL files in `scripts/sql/` and execute the required statements in Amazon Athena.
+The SQL scripts are available in the `sql/` directory.
+
+Execute them in Amazon Athena in the appropriate order to create the databases, register the source tables, and build the processing layers.
 
 The scripts cover:
 
@@ -238,36 +293,66 @@ The scripts cover:
 - Gold fact tables
 - Athena views
 
-Update bucket names, S3 locations, and database settings where required before execution.
+Review the SQL statements and update the S3 bucket names, database names, and storage locations where necessary before execution.
 
-**8. Connect Power BI to Athena**
+### 8. Connect Power BI to Amazon Athena
 
 Install and configure the Amazon Athena ODBC driver.
 
-Create an ODBC data source using your AWS credentials, Athena workgroup, region, and S3 query-results location.
+Create an ODBC data source with the required AWS credentials, region, Athena workgroup, and query-results S3 location.
 
-In Power BI Desktop, use the ODBC connector to connect to Athena and import the required Gold layer tables.
+Open Power BI Desktop, select the ODBC connector, and connect to your Athena data source.
+
+Import the required Gold layer tables to build your own reports and visualizations.
+
+---
 
 ## Key Engineering Concepts
 
-This project demonstrates practical implementation of:
+Through this project, I worked with several concepts that are commonly used in data engineering:
 
-- AWS S3-based data lake storage
+- Cloud-based data lake storage using Amazon S3
 - Programmatic data ingestion using Python and Boto3
-- Serverless SQL processing with Amazon Athena
+- Serverless SQL processing using Amazon Athena
 - Medallion Architecture
 - SQL-based data cleaning and transformation
-- Parquet-based analytical storage
-- Dimensional modeling
+- Parquet storage and columnar data formats
+- Dimensional modelling
 - Fact and dimension table design
-- ODBC-based connectivity between Athena and Power BI
-- Analytical data consumption using Power BI
+- Star schema
+- ODBC connectivity between Athena and Power BI
+- Git-based version control
+
+---
 
 ## Project Scope and Limitations
 
-- This is a historical batch-processing project, not a real-time streaming pipeline.
-- Pipeline stages are executed manually; automated orchestration and scheduling are not implemented.
-- Amazon Athena is used for SQL-based transformations.
-- Power BI is used for analytical reporting and visualization.
-- The project focuses primarily on data ingestion, storage, transformation, and dimensional modeling.
+This project focuses on building a cloud-based batch data processing workflow.
 
+A few things worth mentioning about the current implementation:
+
+- The pipeline processes historical data rather than real-time streaming data.
+- Pipeline stages are executed manually; automated orchestration and scheduling have not been implemented.
+- Amazon Athena is used for SQL-based transformations instead of a dedicated Spark processing engine.
+- Power BI is used for analytical reporting and visualization.
+- The project primarily focuses on data ingestion, cloud storage, data transformation, and dimensional modelling.
+
+These are deliberate boundaries of the current project scope, rather than features that have been implemented.
+
+---
+
+## Future Improvements
+
+Some areas I would like to explore and improve in future iterations include:
+
+- Automating pipeline execution and scheduling using AWS Step Functions or Apache Airflow.
+- Implementing data quality checks and validation.
+- Adding pipeline logging and error handling.
+- Exploring incremental data processing instead of relying entirely on full historical loads.
+- Improving pipeline monitoring and failure recovery.
+
+---
+
+**Author:** [Mahaboobur Rahman](https://github.com/mahaboobur-rahman)
+
+**GitHub Repository:** [Olist E-Commerce Data Lakehouse](https://github.com/mahaboobur-rahman/ecommerce-lakehouse)
