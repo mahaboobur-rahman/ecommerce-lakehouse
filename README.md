@@ -209,75 +209,20 @@ Before getting started, you will need:
 - Amazon Athena ODBC driver
 - Power BI Desktop
 
-### 1. Clone the Repository
 
-```bash
-git clone https://github.com/mahaboobur-rahman/ecommerce-lakehouse.git
-
-cd ecommerce-lakehouse
-```
-
-### 2. Create a Virtual Environment
-
-```bash
-python -m venv .venv
-```
-
-Activate the environment:
-
-**Windows:**
-
-```bash
-.venv\Scripts\activate
-```
-
-**Linux / macOS:**
-
-```bash
-source .venv/bin/activate
-```
-
-### 3. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Configure AWS Credentials
-
-Configure your AWS credentials using the AWS CLI:
-
-```bash
-aws configure
-```
-
-Provide your AWS Access Key, Secret Access Key, default region, and output format.
-
-Make sure the configured IAM identity has the necessary permissions to access your S3 bucket and use Amazon Athena.
-
-### 5. Download the Dataset
+### 1. Download the Dataset
 
 Download the Olist Brazilian E-Commerce dataset from Kaggle.
 
 Extract the CSV files and place them in the local directory expected by the ingestion script.
 
-### 6. Upload Data to Amazon S3
+### 2. Upload Data to Amazon S3
 
 The ingestion script uses Python and Boto3 to upload the source files to S3.
 
-Before running it, review the bucket name and local file paths in:
 
-```text
-ingestion/upload_to_s3.py
-```
 
-Execute the script:
-
-```bash
-python ingestion/upload_to_s3.py
-```
-
-### 7. Execute the SQL Scripts
+### 3. Execute the SQL Scripts
 
 The SQL scripts are available in the `sql/` directory.
 
@@ -295,7 +240,7 @@ The scripts cover:
 
 Review the SQL statements and update the S3 bucket names, database names, and storage locations where necessary before execution.
 
-### 8. Connect Power BI to Amazon Athena
+### 4. Connect Power BI to Amazon Athena
 
 Install and configure the Amazon Athena ODBC driver.
 
@@ -338,18 +283,6 @@ A few things worth mentioning about the current implementation:
 - The project primarily focuses on data ingestion, cloud storage, data transformation, and dimensional modelling.
 
 These are deliberate boundaries of the current project scope, rather than features that have been implemented.
-
----
-
-## Future Improvements
-
-Some areas I would like to explore and improve in future iterations include:
-
-- Automating pipeline execution and scheduling using AWS Step Functions or Apache Airflow.
-- Implementing data quality checks and validation.
-- Adding pipeline logging and error handling.
-- Exploring incremental data processing instead of relying entirely on full historical loads.
-- Improving pipeline monitoring and failure recovery.
 
 ---
 
